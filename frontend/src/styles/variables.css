@@ -1,0 +1,40 @@
+/* Colores y medidas del estilo "billete de lotería" (opción A).
+   Si quieres cambiar un color en TODO el sistema, cámbialo aquí. */
+:root {
+  /* Fondo y tarjetas */
+  --crema: #fff8e7;
+  --crema-oscura: #f5efdf;
+  --crema-modal: #e9e1cc;
+  --linea: #e3d7b8;
+  --troquel: #d9cba6;
+  --blanco: #ffffff;
+
+  /* Marca */
+  --verde: #0f5132;
+  --verde-oscuro: #0f3d2a;
+  --verde-suave: #ddeee3;
+  --verde-texto-claro: #cfe3d6;
+  --dorado: #d4a017;
+  --dorado-oscuro: #b8860b;
+  --dorado-texto: #2b1e00;
+
+  /* Texto */
+  --texto: #0f3d2a;
+  --texto-suave: #5b6b4f;
+
+  /* Estados de una compra */
+  --ocre-fondo: #fbefd2; /* En revisión */
+  --ocre: #8a5a00;
+  --terracota-fondo: #f6ded6; /* Monto faltante / rechazado */
+  --terracota: #8e3420;
+  --terracota-linea: #e9b9ac;
+
+  /* Letras: Gambetta para títulos y Satoshi para el resto (de Fontshare).
+     Si no cargan, se usan Georgia y la letra del sistema. */
+  --letra-titulo: "Gambetta", Georgia, "Times New Roman", serif;
+  --letra: "Satoshi", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --radio: 10px;
+  --radio-grande: 16px;
+  --ancho-menu: 240px;
+}
