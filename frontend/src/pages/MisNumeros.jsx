@@ -50,6 +50,15 @@ function MisNumeros({ ajustes }) {
   if (!compras) return <p className="texto-suave">Cargando tus números…</p>
 
   if (compras.length === 0) {
+    return (
+      <section className="seccion vacio">
+        <h1 className="titulo titulo--md">Todavía no tienes números</h1>
+        <p className="texto-suave">Escoge los tuyos y participa por el premio.</p>
+        <Link to="/" className="boton boton--verde">Comprar números</Link>
+      </section>
+    )
+  }
+
   // ¿Uno de sus números APROBADOS es el ganador?
   const ganador = ajustes.numeroGanador
   const gano = ganador !== null && compras.some((c) => c.estado === 'aprobada' && c.numeros.includes(ganador))
@@ -64,15 +73,6 @@ function MisNumeros({ ajustes }) {
           <span>La administradora te va a contactar a este celular para entregarte el premio.</span>
         </div>
       )}
-        <p className="texto-suave">Escoge los tuyos y participa por el premio.</p>
-        <Link to="/" className="boton boton--verde">Comprar números</Link>
-      </section>
-    )
-  }
-
-  return (
-    <section className="seccion">
-      <h1 className="titulo titulo--md">Mis números</h1>
 
       {GRUPOS.map((grupo) => {
         const numeros = compras.filter((c) => c.estado === grupo.estado).flatMap((c) => c.numeros).sort((a, b) => a - b)
