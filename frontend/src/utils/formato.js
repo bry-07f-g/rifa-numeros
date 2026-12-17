@@ -66,3 +66,23 @@ export function iniciales(nombre) {
   const partes = String(nombre || '').trim().split(/\s+/).filter(Boolean)
   return ((partes[0]?.[0] || '') + (partes[1]?.[0] || '')).toUpperCase() || '?'
 }
+
+// "16 dic., 8:10 p. m." (fecha corta para listas)
+export function fechaCorta(fecha) {
+  if (!fecha) return ''
+  return new Intl.DateTimeFormat('es-CO', {
+    day: 'numeric',
+    month: 'short',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: ZONA,
+  }).format(new Date(fecha))
+}
+
+// Nombre bonito y color (clase CSS) de cada estado de una compra
+export const ESTADOS_COMPRA = {
+  en_revision: { nombre: 'En revisión', clase: 'pastilla--ocre' },
+  monto_faltante: { nombre: 'Monto faltante', clase: 'pastilla--terracota' },
+  aprobada: { nombre: 'Aprobada', clase: 'pastilla--verde' },
+  rechazada: { nombre: 'Rechazada', clase: 'pastilla--gris' },
+}

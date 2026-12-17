@@ -115,4 +115,23 @@ export const api = {
   // Ajustes de la rifa
   ajustes: () => pedir('/api/ajustes'),
   guardarAjustes: (campos) => pedir('/api/ajustes', { method: 'PUT', body: aFormulario(campos) }),
+
+  // Números (cuadrícula)
+  numeros: () => pedir('/api/numeros'),
+  numerosDetalle: () => pedir('/api/numeros/detalle'),
+
+  // Compras del comprador
+  comprar: (numeros, comprobante) =>
+    pedir('/api/compras', { method: 'POST', body: aFormulario({ numeros: JSON.stringify(numeros), comprobante }) }),
+  misCompras: () => pedir('/api/compras/mias'),
+  agregarComprobante: (id, comprobante) =>
+    pedir(`/api/compras/${id}/comprobante`, { method: 'POST', body: aFormulario({ comprobante }) }),
+
+  // Compras (administradora)
+  compras: (estado) => pedir(`/api/compras?estado=${encodeURIComponent(estado)}`),
+  compra: (id) => pedir(`/api/compras/${id}`),
+  aprobar: (id) => enviarJson(`/api/compras/${id}/aprobar`, 'PUT', {}),
+  faltante: (id, recibido) => enviarJson(`/api/compras/${id}/faltante`, 'PUT', { recibido }),
+  rechazar: (id, nota) => enviarJson(`/api/compras/${id}/rechazar`, 'PUT', { nota }),
+  venta: (datos) => enviarJson('/api/compras/venta', 'POST', datos),
 }
