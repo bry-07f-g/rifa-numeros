@@ -6,6 +6,7 @@ import { BrowserRouter } from 'react-router-dom'
 // Primero las variables (colores) y luego los estilos que las usan
 import './styles/variables.css'
 import './styles/global.css'
+import './styles/fase2.css'
 
 import App from './App.jsx'
 

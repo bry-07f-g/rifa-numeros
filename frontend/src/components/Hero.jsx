@@ -1,6 +1,7 @@
 // Parte llamativa de arriba de "Comprar números": el premio, la imagen,
 // la cuenta regresiva y cuántos números quedan.
 import Icono from './Icono.jsx'
+import ImagenAmpliable from './ImagenAmpliable.jsx'
 import CuentaRegresiva from './CuentaRegresiva.jsx'
 import { urlImagen } from '../services/api.js'
 import { fechaLarga, pesos } from '../utils/formato.js'
@@ -27,7 +28,7 @@ function Hero({ ajustes }) {
 
       <div className="hero__imagen">
         {imagenUrl ? (
-          <img src={urlImagen(imagenUrl)} alt={`Afiche de ${titulo}`} />
+          <ImagenAmpliable src={urlImagen(imagenUrl)} alt={`Afiche de ${titulo}`} />
         ) : (
           <span className="hero__sin-imagen">
             <Icono nombre="boleto" tamano={56} />

@@ -29,6 +29,8 @@ function Ajustes({ ajustes, onGuardado }) {
     precioNumero: String(ajustes.precioNumero),
     fechaSorteo: aCampoFecha(ajustes.fechaSorteo),
     whatsapp: ajustes.whatsapp || '',
+    banco: ajustes.banco || '',
+    llave: ajustes.llave || '',
     terminos: ajustes.terminos || '',
   })
   const [qr, setQr] = useState(null)
@@ -84,6 +86,16 @@ function Ajustes({ ajustes, onGuardado }) {
         <label className="campo">
           <span>WhatsApp de contacto</span>
           <input name="whatsapp" type="tel" inputMode="numeric" value={datos.whatsapp} onChange={cambiar} placeholder="300 000 0000" />
+        </label>
+
+        <label className="campo">
+          <span>Banco o billetera</span>
+          <input name="banco" value={datos.banco} onChange={cambiar} maxLength={50} placeholder="Nu" />
+        </label>
+        <label className="campo">
+          <span>Llave de pago</span>
+          <input name="llave" value={datos.llave} onChange={cambiar} maxLength={60} placeholder="@ARE851" />
+          <small>Sale en el modal de pago con un botón para copiarla.</small>
         </label>
 
         <div className="ajustes__imagenes campo--doble">

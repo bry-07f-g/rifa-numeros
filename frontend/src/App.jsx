@@ -12,9 +12,13 @@ import MenuAdmin from './components/MenuAdmin.jsx'
 import Proximamente from './components/Proximamente.jsx'
 import Comprar from './pages/Comprar.jsx'
 import Login from './pages/Login.jsx'
+import MisNumeros from './pages/MisNumeros.jsx'
 import Perfil from './pages/Perfil.jsx'
 import Ajustes from './pages/admin/Ajustes.jsx'
+import CompraDetalle from './pages/admin/CompraDetalle.jsx'
+import Compras from './pages/admin/Compras.jsx'
 import Dashboard from './pages/admin/Dashboard.jsx'
+import Inventario from './pages/admin/Inventario.jsx'
 import { api, cuandoVenzaLaSesion, guardarToken, haySesion } from './services/api.js'
 
 function App() {
@@ -61,6 +65,12 @@ function App() {
     navegar('/', { replace: true })
   }
 
+  // Vuelve a pedir los ajustes (por ejemplo, para que el hero muestre
+  // cuántos números quedan después de una compra)
+  function recargarAjustes() {
+    api.ajustes().then(setAjustes).catch(() => {})
+  }
+
   // Cambiar la contraseña entrega un token nuevo
   function nuevaSesion({ token, usuario: nuevo }) {
     guardarToken(token)
@@ -104,9 +114,10 @@ function App() {
           <main className="panel__contenido">
             <Routes>
               <Route path="/admin" element={<Dashboard ajustes={ajustes} />} />
-              <Route path="/admin/compras" element={<Proximamente titulo="Compras" texto="Verificar compras y registrar ventas (Fase 2)." />} />
+              <Route path="/admin/compras" element={<Compras ajustes={ajustes} onCambio={recargarAjustes} />} />
+              <Route path="/admin/compras/:id" element={<CompraDetalle onCambio={recargarAjustes} />} />
               <Route path="/admin/usuarios" element={<Proximamente titulo="Usuarios" texto="Compradores y sus números (Fase 3)." />} />
-              <Route path="/admin/inventario" element={<Proximamente titulo="Inventario" texto="Los 1.000 números y su estado (Fase 2)." />} />
+              <Route path="/admin/inventario" element={<Inventario />} />
               <Route path="/admin/ajustes" element={<Ajustes ajustes={ajustes} onGuardado={setAjustes} />} />
               {/* Cualquier otra dirección lleva al Dashboard */}
               <Route path="*" element={<Navigate to="/admin" replace />} />
@@ -124,8 +135,8 @@ function App() {
       <Header usuario={usuario} ajustes={ajustes} onCerrarSesion={cerrarSesion} />
       <main className="contenido">
         <Routes>
-          <Route path="/" element={<Comprar ajustes={ajustes} />} />
-          <Route path="/mis-numeros" element={<Proximamente titulo="Mis números" texto="Tus números aprobados y en revisión (Fase 2)." />} />
+          <Route path="/" element={<Comprar ajustes={ajustes} onCambio={recargarAjustes} />} />
+          <Route path="/mis-numeros" element={<MisNumeros />} />
           <Route path="/perfil" element={<Perfil usuario={usuario} onActualizado={setUsuario} onNuevaSesion={nuevaSesion} />} />
           {/* Un comprador que escriba /admin vuelve al inicio */}
           <Route path="*" element={<Navigate to="/" replace />} />

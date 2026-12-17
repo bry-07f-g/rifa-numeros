@@ -1,0 +1,759 @@
+/* =====================================================================
+   Estilos de la Fase 2: cuadrícula, pago, mis números y compras.
+   ===================================================================== */
+
+/* ---------- Pastillas de estado y chips de números ---------- */
+.pastilla {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+.pastilla--ocre {
+  background: var(--ocre-fondo);
+  color: var(--ocre);
+}
+.pastilla--terracota {
+  background: var(--terracota-fondo);
+  color: var(--terracota);
+}
+.pastilla--verde {
+  background: var(--verde-suave);
+  color: var(--verde);
+}
+.pastilla--gris {
+  background: #ece8dc;
+  color: var(--texto-suave);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 4px 9px;
+  background: var(--crema-oscura);
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+.chip--verde {
+  background: var(--verde);
+  color: var(--crema);
+}
+.chip--ocre {
+  background: var(--ocre-fondo);
+  color: var(--ocre);
+}
+.chip--terracota {
+  background: var(--terracota-fondo);
+  color: var(--terracota);
+}
+
+/* ---------- Botones extra ---------- */
+.boton--terracota {
+  background: var(--terracota-fondo);
+  color: var(--terracota);
+}
+.boton--borde-terracota {
+  background: var(--blanco);
+  color: var(--terracota);
+  border: 1px solid var(--terracota-linea);
+}
+
+/* ---------- Modal ---------- */
+.modal__tarjeta--ancho {
+  width: min(760px, 100%);
+}
+.modal__cabeza {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.modal__cerrar {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--texto-suave);
+  padding: 4px;
+  display: inline-flex;
+}
+
+/* ---------- Imagen ampliable y visor ---------- */
+.ampliable {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+.ampliable img {
+  width: 100%;
+  border-radius: 12px;
+}
+.ampliable__pista {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(15, 61, 42, 0.85);
+  color: var(--crema);
+  font-size: 0.72rem;
+  border-radius: 99px;
+  padding: 3px 9px;
+}
+.visor {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(5, 20, 14, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  /* En celular deja pellizcar para hacer zoom */
+  touch-action: pinch-zoom;
+}
+.visor__imagen {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  cursor: default;
+}
+.visor__cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* ---------- Cuadrícula de números ---------- */
+.cuadricula {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cuadricula__herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.cuadricula__buscar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--blanco);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  padding: 6px 12px;
+  color: var(--texto-suave);
+}
+.cuadricula__buscar input {
+  border: none;
+  outline: none;
+  width: 120px;
+  background: none;
+}
+.cuadricula__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+}
+.cuadricula__leyenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.punto {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.punto--libre {
+  background: var(--blanco);
+  border: 1px solid var(--linea);
+}
+.punto--seleccionado {
+  background: var(--dorado);
+}
+.punto--revision {
+  background: var(--ocre-fondo);
+  border: 1px solid #ecd9a8;
+}
+.punto--vendido {
+  background: var(--verde);
+}
+
+.rangos {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+.rango {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid var(--linea);
+  background: var(--blanco);
+  border-radius: var(--radio);
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.rango small {
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+.rango--activo {
+  background: var(--verde-oscuro);
+  border-color: var(--verde-oscuro);
+  color: var(--crema);
+}
+.rango--activo small {
+  color: var(--verde-texto-claro);
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+@media (min-width: 480px) {
+  .numeros {
+    grid-template-columns: repeat(10, 1fr);
+  }
+}
+.numero {
+  border: 1px solid var(--linea);
+  background: var(--blanco);
+  color: var(--texto);
+  border-radius: 8px;
+  padding: 10px 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    transform 0.08s,
+    background 0.15s;
+}
+.numero:not(:disabled):hover {
+  border-color: var(--dorado);
+}
+.numero:not(:disabled):active {
+  transform: scale(0.94);
+}
+.numero:disabled {
+  cursor: not-allowed;
+}
+.numero--seleccionado {
+  background: var(--dorado);
+  border-color: var(--dorado);
+  color: var(--dorado-texto);
+}
+.numero--revision {
+  background: var(--ocre-fondo);
+  border-color: #ecd9a8;
+  color: #b89a5e;
+}
+.numero--vendido {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: #9fbfae;
+}
+/* En la cuadrícula del comprador, los ocupados ajenos se ven tachados */
+.numero--revision:disabled,
+.numero--vendido:disabled {
+  text-decoration: line-through;
+}
+/* Sus propios números: sin tachar y con borde dorado */
+.numero--mio {
+  text-decoration: none !important;
+  box-shadow: inset 0 0 0 2px var(--dorado);
+}
+.numero--vendido.numero--mio {
+  color: var(--crema);
+}
+.numero--revision.numero--mio {
+  color: var(--ocre);
+}
+.numero--resaltado {
+  outline: 3px solid var(--dorado);
+  outline-offset: 2px;
+}
+
+/* ---------- Barra fija de compra ---------- */
+.barra-compra {
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  margin: 16px -16px -32px;
+  background: var(--verde-oscuro);
+  color: var(--crema);
+  padding: 12px 16px;
+  box-shadow: 0 -4px 16px rgba(15, 61, 42, 0.2);
+}
+.barra-compra__contenido {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.barra-compra__texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.barra-compra__texto small {
+  color: var(--verde-texto-claro);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.barra-compra .boton {
+  padding: 10px 14px;
+}
+
+/* ---------- Modal de pago ---------- */
+.pago {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pago__numeros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+.pago__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--texto-suave);
+}
+.pago__total strong {
+  font-size: 1.4rem;
+  color: var(--texto);
+}
+.pago__paso {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+}
+.pago .troquel {
+  margin: 4px 0;
+}
+.llave {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #fbf3dc;
+  border: 1px dashed #d9c27e;
+  border-radius: var(--radio);
+  padding: 10px 12px;
+}
+.llave div {
+  display: flex;
+  flex-direction: column;
+}
+.llave small {
+  color: var(--ocre);
+  font-size: 0.75rem;
+}
+.llave strong {
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+}
+.llave .boton {
+  padding: 8px 12px;
+}
+.pago__qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.pago__qr small {
+  color: var(--texto-suave);
+}
+.pago__qr .ampliable {
+  width: 170px;
+}
+.pago__nota {
+  margin: 0;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Subir comprobante ---------- */
+.subir {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1.5px dashed #c9b67f;
+  border-radius: var(--radio);
+  background: #fffbef;
+  color: var(--ocre);
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+}
+.subir span {
+  font-weight: 700;
+}
+.subir small {
+  color: var(--texto-suave);
+  font-size: 0.75rem;
+}
+.subir img {
+  max-height: 140px;
+  border-radius: 8px;
+}
+.subir--lleno {
+  border-style: solid;
+  border-color: var(--verde);
+}
+.subir input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.subir:focus-within {
+  box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.15);
+}
+
+/* ---------- Mis números ---------- */
+.vacio {
+  text-align: center;
+  align-items: center;
+}
+.grupo__cabeza {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.grupo__cabeza .titulo {
+  margin: 0;
+}
+.lista-compras {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 760px) {
+  .lista-compras {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.compra {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.compra--monto_faltante {
+  border-color: var(--terracota-linea);
+}
+.compra--rechazada {
+  opacity: 0.8;
+}
+.compra__cabeza {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.compra__cabeza div {
+  display: flex;
+  flex-direction: column;
+}
+.compra__cabeza small {
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+}
+.compra__total {
+  display: flex;
+  justify-content: space-between;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+.compra__total strong {
+  color: var(--texto);
+}
+.compra__nota {
+  margin: 0;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: var(--crema-oscura);
+}
+.compra__nota--monto_faltante {
+  background: var(--terracota-fondo);
+  color: var(--terracota);
+}
+.compra__nota--rechazada {
+  background: #ece8dc;
+  color: var(--texto-suave);
+}
+
+/* ---------- Panel: compras ---------- */
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.encabezado .titulo {
+  margin: 0;
+}
+.filtros {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.filtro {
+  flex-shrink: 0;
+  border: 1px solid var(--linea);
+  background: var(--blanco);
+  color: var(--texto-suave);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.filtro--activo {
+  background: var(--verde-oscuro);
+  border-color: var(--verde-oscuro);
+  color: var(--crema);
+  font-weight: 700;
+}
+.tabla-compras {
+  padding: 4px 16px;
+}
+.fila-compra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #ede4cc;
+  color: var(--texto);
+  text-decoration: none;
+}
+.fila-compra:first-child {
+  border-top: none;
+}
+.fila-compra:hover .fila-compra__quien strong {
+  text-decoration: underline;
+}
+.fila-compra__quien {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.fila-compra__quien small {
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+}
+.fila-compra__valor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+/* ---------- Panel: detalle de compra ---------- */
+.seccion--media {
+  max-width: 640px;
+  width: 100%;
+}
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.detalle__nombre {
+  font-size: 1.05rem;
+}
+.enlace-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.detalle__chips {
+  margin-top: 12px;
+}
+.detalle__cuentas {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+.detalle__cuentas div {
+  display: flex;
+  justify-content: space-between;
+}
+.detalle__cuentas strong {
+  color: var(--texto);
+  font-size: 1.05rem;
+}
+.detalle__falta {
+  color: var(--terracota);
+  font-weight: 700;
+}
+.comprobantes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.comprobante {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.comprobante img {
+  height: 160px;
+  object-fit: cover;
+}
+.comprobante small {
+  color: var(--texto-suave);
+  font-size: 0.75rem;
+}
+.comprobante--nuevo {
+  border: 2px solid var(--dorado);
+}
+.historial {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-left: 2px solid var(--linea);
+  padding-left: 10px;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.acciones .boton {
+  flex: 1;
+  min-width: 120px;
+}
+
+/* ---------- Panel: nueva venta ---------- */
+.venta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.venta__datos {
+  display: grid;
+  gap: 0 12px;
+}
+@media (min-width: 560px) {
+  .venta__datos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.venta__datos .campo {
+  margin-bottom: 0;
+}
+.venta__resumen div {
+  display: flex;
+  flex-direction: column;
+}
+.venta__resumen small {
+  color: var(--texto-suave);
+  word-break: break-word;
+}
+.venta__botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ---------- Panel: inventario ---------- */
+.dato__valor--ocre {
+  color: var(--ocre);
+}
+.dato__valor--verde {
+  color: var(--verde);
+}
+.dueno {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+.dueno div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.dueno small {
+  color: var(--texto-suave);
+}
+.dueno__numero {
+  font-family: var(--letra-titulo);
+  font-size: 1.4rem;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+.dueno__numero--vendido {
+  background: var(--verde);
+  color: var(--crema);
+}
+.dueno__numero--revision {
+  background: var(--ocre-fondo);
+  color: var(--ocre);
+}

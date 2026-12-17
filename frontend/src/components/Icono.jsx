@@ -17,6 +17,13 @@ const TRAZOS = {
   llave: 'M15 9a4 4 0 1 1-3.5 6L5 21H3v-2l1-1h2v-2h2l1.5-1.5A4 4 0 0 1 15 9zM16 8h.01',
   imagen: 'M5 5h14v14H5zM5 15l4-4 4 4 2-2 4 4M14.5 9.5h.01',
   qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 18h2v2M18 18h2v2h-2z',
+  lupa: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.8-4.8M10.5 8v5M8 10.5h5',
+  copiar: 'M9 9h10v10H9zM5 15V5h10',
+  subir: 'M12 16V4m-5 5 5-5 5 5M5 20h14',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  izquierda: 'M15 6l-6 6 6 6',
+  mas: 'M12 5v14M5 12h14',
+  buscar: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.8-4.8',
 }
 
 function Icono({ nombre, tamano = 20 }) {
