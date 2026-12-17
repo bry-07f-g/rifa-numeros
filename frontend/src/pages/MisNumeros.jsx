@@ -14,7 +14,7 @@ const GRUPOS = [
   { estado: 'monto_faltante', titulo: 'Monto faltante', chip: 'chip--terracota' },
 ]
 
-function MisNumeros() {
+function MisNumeros({ ajustes }) {
   const [compras, setCompras] = useState(null)
   const [error, setError] = useState('')
   const [subiendoPara, setSubiendoPara] = useState(null) // compra que espera comprobante
@@ -50,9 +50,20 @@ function MisNumeros() {
   if (!compras) return <p className="texto-suave">Cargando tus números…</p>
 
   if (compras.length === 0) {
-    return (
-      <section className="seccion vacio">
-        <h1 className="titulo titulo--md">Todavía no tienes números</h1>
+  // ¿Uno de sus números APROBADOS es el ganador?
+  const ganador = ajustes.numeroGanador
+  const gano = ganador !== null && compras.some((c) => c.estado === 'aprobada' && c.numeros.includes(ganador))
+
+  return (
+    <section className="seccion">
+      <h1 className="titulo titulo--md">Mis números</h1>
+
+      {gano && (
+        <div className="gano" role="status">
+          <strong>¡Ganaste con el {numero3(ganador)}!</strong>
+          <span>La administradora te va a contactar a este celular para entregarte el premio.</span>
+        </div>
+      )}
         <p className="texto-suave">Escoge los tuyos y participa por el premio.</p>
         <Link to="/" className="boton boton--verde">Comprar números</Link>
       </section>
@@ -73,7 +84,9 @@ function MisNumeros() {
               <span className={`pastilla ${ESTADOS_COMPRA[grupo.estado].clase}`}>{numeros.length}</span>
             </div>
             <div className="chips">
-              {numeros.map((n) => <span key={n} className={`chip ${grupo.chip}`}>{numero3(n)}</span>)}
+              {numeros.map((n) => (
+                <span key={n} className={`chip ${grupo.chip} ${n === ganador && grupo.estado === 'aprobada' ? 'chip--ganador' : ''}`}>{numero3(n)}</span>
+              ))}
             </div>
           </div>
         )

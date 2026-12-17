@@ -42,4 +42,11 @@ const pool = mysql.createPool({
       : undefined,
 })
 
+// Cada conexión nueva trabaja en hora UTC. Así NOW() y CURRENT_TIMESTAMP
+// dan la misma hora en tu computador (que está en hora de Colombia) y en
+// la nube (que está en UTC), y las fechas nunca quedan corridas 5 horas.
+pool.on('connection', (conexion) => {
+  conexion.query("SET time_zone = '+00:00'")
+})
+
 module.exports = pool

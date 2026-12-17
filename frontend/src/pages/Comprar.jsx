@@ -62,6 +62,12 @@ function Comprar({ ajustes, onCambio }) {
 
   return (
     <>
+      {ajustes.numeroGanador !== null && (
+        <div className="ganador-publico" role="status">
+          <span>Número ganador · Lotería de Medellín</span>
+          <strong>{numero3(ajustes.numeroGanador)}</strong>
+        </div>
+      )}
       <Hero ajustes={ajustes} />
       <div className="troquel" />
 

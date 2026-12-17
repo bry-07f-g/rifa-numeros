@@ -7,6 +7,7 @@ import { BrowserRouter } from 'react-router-dom'
 import './styles/variables.css'
 import './styles/global.css'
 import './styles/fase2.css'
+import './styles/fase3.css'
 
 import App from './App.jsx'
 

@@ -1,0 +1,350 @@
+/* =====================================================================
+   Estilos de la Fase 3: dashboard, sorteo y usuarios.
+   ===================================================================== */
+
+/* ---------- Tarjeta del sorteo (número ganador) ---------- */
+.sorteo {
+  background: var(--verde);
+  color: var(--crema);
+  border-radius: var(--radio-grande);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sorteo__cabeza {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.sorteo__etiqueta {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--verde-texto-claro);
+}
+.sorteo__numero {
+  margin: 0;
+  font-family: var(--letra-titulo);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--dorado);
+  letter-spacing: 0.12em;
+}
+.sorteo__resultado,
+.sorteo__confirmar {
+  border-top: 1px dashed rgba(255, 255, 255, 0.25);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sorteo__quien {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sorteo__aviso {
+  margin: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radio);
+  padding: 10px 12px;
+  font-size: 0.9rem;
+}
+.sorteo__aviso a,
+.sorteo .enlace {
+  color: var(--crema);
+}
+.sorteo__confirmar p {
+  margin: 0;
+}
+.sorteo__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sorteo__acciones .boton {
+  text-decoration: none;
+}
+.sorteo__formulario {
+  border-top: 1px dashed rgba(255, 255, 255, 0.25);
+  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+.sorteo__formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.85rem;
+  color: var(--verde-texto-claro);
+}
+.sorteo__formulario input {
+  width: 130px;
+  border: none;
+  border-radius: var(--radio);
+  padding: 10px 12px;
+  font-family: var(--letra-titulo);
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  text-align: center;
+  color: var(--texto);
+  outline: none;
+}
+.sorteo__formulario input:focus {
+  box-shadow: 0 0 0 3px var(--dorado);
+}
+.sorteo__corregir,
+.sorteo__borrar {
+  align-self: flex-start;
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+/* ---------- Premios ---------- */
+.premios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.premio {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.premio__valor {
+  font-family: var(--letra-titulo);
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+.premio--hoy {
+  border: 2px solid var(--dorado);
+}
+.premio--hoy .premio__valor {
+  color: var(--dorado-oscuro);
+}
+.dato--enlace {
+  color: inherit;
+  text-decoration: none;
+}
+.dato--enlace:hover {
+  border-color: var(--dorado);
+}
+
+/* ---------- Gráficas (las mismas del inventario) ---------- */
+.graficas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+@media (min-width: 1000px) {
+  .graficas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.grafica {
+  margin: 0;
+}
+.grafica__titulo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.grafica__detalle {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  text-transform: none;
+}
+.grafica__detalle::first-letter {
+  text-transform: uppercase;
+}
+.grafica__svg {
+  display: block;
+  max-width: 100%;
+}
+.grafica__guia {
+  stroke: #ede4cc;
+  stroke-width: 1;
+}
+.grafica__eje {
+  fill: var(--texto-suave);
+  font-size: 11px;
+}
+.grafica__barra {
+  cursor: default;
+  outline: none;
+}
+.grafica__svg:hover .grafica__barra path,
+.grafica__svg:focus-within .grafica__barra path {
+  opacity: 0.45;
+}
+.grafica__svg .grafica__barra.grafica__barra--activa path {
+  opacity: 1;
+}
+.grafica__barra:focus-visible rect {
+  stroke: var(--verde);
+  stroke-width: 2;
+}
+.grafica__tabla {
+  margin-top: 6px;
+  font-size: 0.85rem;
+}
+.grafica__tabla summary {
+  cursor: pointer;
+  color: var(--verde);
+  font-weight: 700;
+}
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+.tabla th,
+.tabla td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid #ede4cc;
+}
+.tabla td:last-child,
+.tabla th:last-child {
+  text-align: right;
+}
+.tabla td:first-child::first-letter {
+  text-transform: uppercase;
+}
+.nota {
+  font-size: 0.8rem;
+}
+
+/* ---------- Usuarios ---------- */
+.buscador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--blanco);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  padding: 10px 12px;
+  color: var(--texto-suave);
+  max-width: 420px;
+}
+.buscador input {
+  border: none;
+  outline: none;
+  background: none;
+  flex: 1;
+}
+.buscador:focus-within {
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.15);
+}
+.fila-usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.fila-usuario .pastilla {
+  margin-left: 4px;
+  vertical-align: 1px;
+}
+.avatar--gris {
+  background: #e3ddcd;
+  color: var(--texto-suave);
+}
+.texto-ocre {
+  color: var(--ocre);
+}
+.fila-compra__valor small {
+  font-size: 0.78rem;
+}
+.perfil-admin {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.perfil-admin .titulo {
+  margin: 0;
+}
+.tabla-compras__titulo {
+  margin: 12px 0 4px;
+}
+.cuenta-admin .titulo {
+  margin-bottom: 12px;
+}
+.temporal {
+  margin-top: 14px;
+  background: #fbf3dc;
+  border: 1px dashed #d9c27e;
+  border-radius: var(--radio);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.temporal p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ocre);
+}
+.temporal strong {
+  font-size: 1.6rem;
+  letter-spacing: 0.12em;
+  font-family: var(--letra-titulo);
+}
+.temporal .boton {
+  text-decoration: none;
+}
+
+/* ---------- Ganador para el comprador ---------- */
+.ganador-publico {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--verde);
+  color: var(--crema);
+  border-radius: var(--radio-grande);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.ganador-publico span {
+  font-size: 0.85rem;
+  color: var(--verde-texto-claro);
+}
+.ganador-publico strong {
+  font-family: var(--letra-titulo);
+  font-size: 2rem;
+  color: var(--dorado);
+  letter-spacing: 0.12em;
+}
+.gano {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--dorado);
+  color: var(--dorado-texto);
+  border-radius: var(--radio-grande);
+  padding: 16px 18px;
+}
+.gano strong {
+  font-family: var(--letra-titulo);
+  font-size: 1.4rem;
+}
+.chip--ganador {
+  background: var(--dorado);
+  color: var(--dorado-texto);
+  box-shadow: 0 0 0 2px var(--verde-oscuro);
+}

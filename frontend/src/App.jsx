@@ -9,7 +9,6 @@ import Footer from './components/Footer.jsx'
 import Header from './components/Header.jsx'
 import Icono from './components/Icono.jsx'
 import MenuAdmin from './components/MenuAdmin.jsx'
-import Proximamente from './components/Proximamente.jsx'
 import Comprar from './pages/Comprar.jsx'
 import Login from './pages/Login.jsx'
 import MisNumeros from './pages/MisNumeros.jsx'
@@ -19,6 +18,8 @@ import CompraDetalle from './pages/admin/CompraDetalle.jsx'
 import Compras from './pages/admin/Compras.jsx'
 import Dashboard from './pages/admin/Dashboard.jsx'
 import Inventario from './pages/admin/Inventario.jsx'
+import UsuarioPerfil from './pages/admin/UsuarioPerfil.jsx'
+import Usuarios from './pages/admin/Usuarios.jsx'
 import { api, cuandoVenzaLaSesion, guardarToken, haySesion } from './services/api.js'
 
 function App() {
@@ -113,10 +114,11 @@ function App() {
           </div>
           <main className="panel__contenido">
             <Routes>
-              <Route path="/admin" element={<Dashboard ajustes={ajustes} />} />
+              <Route path="/admin" element={<Dashboard onCambio={recargarAjustes} />} />
               <Route path="/admin/compras" element={<Compras ajustes={ajustes} onCambio={recargarAjustes} />} />
               <Route path="/admin/compras/:id" element={<CompraDetalle onCambio={recargarAjustes} />} />
-              <Route path="/admin/usuarios" element={<Proximamente titulo="Usuarios" texto="Compradores y sus números (Fase 3)." />} />
+              <Route path="/admin/usuarios" element={<Usuarios />} />
+              <Route path="/admin/usuarios/:celular" element={<UsuarioPerfil />} />
               <Route path="/admin/inventario" element={<Inventario />} />
               <Route path="/admin/ajustes" element={<Ajustes ajustes={ajustes} onGuardado={setAjustes} />} />
               {/* Cualquier otra dirección lleva al Dashboard */}
@@ -136,7 +138,7 @@ function App() {
       <main className="contenido">
         <Routes>
           <Route path="/" element={<Comprar ajustes={ajustes} onCambio={recargarAjustes} />} />
-          <Route path="/mis-numeros" element={<MisNumeros />} />
+          <Route path="/mis-numeros" element={<MisNumeros ajustes={ajustes} />} />
           <Route path="/perfil" element={<Perfil usuario={usuario} onActualizado={setUsuario} onNuevaSesion={nuevaSesion} />} />
           {/* Un comprador que escriba /admin vuelve al inicio */}
           <Route path="*" element={<Navigate to="/" replace />} />

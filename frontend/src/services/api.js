@@ -134,4 +134,12 @@ export const api = {
   faltante: (id, recibido) => enviarJson(`/api/compras/${id}/faltante`, 'PUT', { recibido }),
   rechazar: (id, nota) => enviarJson(`/api/compras/${id}/rechazar`, 'PUT', { nota }),
   venta: (datos) => enviarJson('/api/compras/venta', 'POST', datos),
+
+  // Panel: dashboard, sorteo y usuarios (administradora)
+  resumen: () => pedir('/api/panel/resumen'),
+  guardarGanador: (numero) => enviarJson('/api/panel/sorteo', 'PUT', { numero }),
+  usuarios: () => pedir('/api/panel/usuarios'),
+  usuario: (celular) => pedir(`/api/panel/usuarios/${encodeURIComponent(celular)}`),
+  cambiarCelular: (id, celular) => enviarJson(`/api/panel/usuarios/${id}/celular`, 'PUT', { celular }),
+  restablecerContrasena: (id) => enviarJson(`/api/panel/usuarios/${id}/contrasena`, 'PUT', {}),
 }

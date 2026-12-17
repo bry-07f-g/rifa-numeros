@@ -9,6 +9,7 @@ const authRoutes = require('./routes/auth.routes')
 const ajustesRoutes = require('./routes/ajustes.routes')
 const comprasRoutes = require('./routes/compras.routes')
 const numerosRoutes = require('./routes/numeros.routes')
+const panelRoutes = require('./routes/panel.routes')
 
 const app = express()
 
@@ -51,6 +52,7 @@ app.use('/api/auth', authRoutes)
 app.use('/api/ajustes', ajustesRoutes)
 app.use('/api/compras', comprasRoutes)
 app.use('/api/numeros', numerosRoutes)
+app.use('/api/panel', panelRoutes)
 
 // Si ninguna ruta anterior respondió, esta atrapa la petición (error 404)
 app.use((req, res) => {
