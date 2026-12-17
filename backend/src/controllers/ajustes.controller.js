@@ -19,6 +19,8 @@ function publico(fila, ocupados) {
     precioNumero: Number(fila.precio_numero),
     fechaSorteo: fila.fecha_sorteo, // null = por definir
     whatsapp: fila.whatsapp,
+    banco: fila.banco, // ej. "Nu"
+    llave: fila.llave, // llave de pago, ej. "@ARE851"
     terminos: fila.terminos,
     qrUrl: fila.qr_url,
     imagenUrl: fila.imagen_url,
@@ -45,7 +47,7 @@ async function obtener(req, res) {
 // ---------------------------------------------------------------------
 // PUT /api/ajustes  (solo administradora)
 // Formulario con archivos: titulo, premio, precioNumero, fechaSorteo,
-// whatsapp, terminos, y opcionales "qr" e "imagen" (fotos nuevas).
+// whatsapp, banco, llave, terminos, y opcionales "qr" e "imagen".
 // ---------------------------------------------------------------------
 async function actualizar(req, res) {
   const c = req.body || {}
@@ -55,6 +57,8 @@ async function actualizar(req, res) {
     precio: pesos(c.precioNumero, 'precio por número', 9999999999),
     fecha: fechaOpcional(c.fechaSorteo, 'fecha del sorteo'),
     whatsapp: celularOpcional(c.whatsapp, 'WhatsApp'),
+    banco: textoOpcional(c.banco, 'banco', 50),
+    llave: textoOpcional(c.llave, 'llave de pago', 60),
     terminos: textoOpcional(c.terminos, 'términos', 5000),
   }
   if (datos.precio < 1) {
@@ -71,10 +75,10 @@ async function actualizar(req, res) {
     const [[actual]] = await conexion.query('SELECT qr_url, imagen_url FROM ajustes WHERE id = 1 FOR UPDATE')
     await conexion.query(
       `UPDATE ajustes SET titulo = ?, premio = ?, precio_numero = ?, fecha_sorteo = ?,
-              whatsapp = ?, terminos = ?, qr_url = COALESCE(?, qr_url),
+              whatsapp = ?, banco = ?, llave = ?, terminos = ?, qr_url = COALESCE(?, qr_url),
               imagen_url = COALESCE(?, imagen_url)
         WHERE id = 1`,
-      [datos.titulo, datos.premio, datos.precio, datos.fecha, datos.whatsapp, datos.terminos, qrNuevo, imagenNueva],
+      [datos.titulo, datos.premio, datos.precio, datos.fecha, datos.whatsapp, datos.banco, datos.llave, datos.terminos, qrNuevo, imagenNueva],
     )
     return actual
   })

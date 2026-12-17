@@ -29,4 +29,13 @@ const limiteRegistro = rateLimit({
   handler: responder('Se crearon demasiadas cuentas desde esta conexión. Intenta más tarde.'),
 })
 
-module.exports = { limiteLogin, limiteRegistro }
+// Compras y comprobantes: máximo 20 por hora por persona. Evita que
+// alguien llene la rifa de compras falsas a toda velocidad.
+const limiteCompras = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 20,
+  keyGenerator: (req) => `usuario-${req.usuario?.id ?? ipKeyGenerator(req.ip)}`,
+  handler: responder('Hiciste demasiadas compras seguidas. Espera un rato e intenta de nuevo.'),
+})
+
+module.exports = { limiteLogin, limiteRegistro, limiteCompras }

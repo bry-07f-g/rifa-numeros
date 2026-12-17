@@ -7,6 +7,8 @@ const { CARPETA_UPLOADS } = require('./utils/archivos')
 const { ErrorHttp } = require('./utils/errores')
 const authRoutes = require('./routes/auth.routes')
 const ajustesRoutes = require('./routes/ajustes.routes')
+const comprasRoutes = require('./routes/compras.routes')
+const numerosRoutes = require('./routes/numeros.routes')
 
 const app = express()
 
@@ -47,6 +49,8 @@ app.get('/api/salud', async (req, res) => {
 
 app.use('/api/auth', authRoutes)
 app.use('/api/ajustes', ajustesRoutes)
+app.use('/api/compras', comprasRoutes)
+app.use('/api/numeros', numerosRoutes)
 
 // Si ninguna ruta anterior respondió, esta atrapa la petición (error 404)
 app.use((req, res) => {
