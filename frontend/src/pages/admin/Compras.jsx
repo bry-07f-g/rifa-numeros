@@ -7,6 +7,7 @@ import { api } from '../../services/api.js'
 import { ESTADOS_COMPRA, celularBonito, fechaCorta, numero3, pesos } from '../../utils/formato.js'
 
 const FILTROS = [
+  { estado: 'todas', nombre: 'Todas' },
   { estado: 'en_revision', nombre: 'Por verificar' },
   { estado: 'monto_faltante', nombre: 'Faltante' },
   { estado: 'aprobada', nombre: 'Aprobadas' },
@@ -16,7 +17,7 @@ const FILTROS = [
 function Compras({ ajustes, onCambio }) {
   // El filtro va en la dirección (?estado=...) para que "atrás" lo recuerde
   const [parametros, setParametros] = useSearchParams()
-  const estado = FILTROS.some((f) => f.estado === parametros.get('estado')) ? parametros.get('estado') : 'en_revision'
+  const estado = FILTROS.some((f) => f.estado === parametros.get('estado')) ? parametros.get('estado') : 'todas'
   const [datos, setDatos] = useState(null)
   const [error, setError] = useState('')
   const [vendiendo, setVendiendo] = useState(false)

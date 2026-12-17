@@ -114,16 +114,23 @@ function MisNumeros() {
       </div>
 
       {subiendoPara && (
-        <Modal titulo="Comprobante faltante" onCerrar={() => { setSubiendoPara(null); setArchivo(null); setEstadoEnvio({ enviando: false, error: '' }) }}>
-          <p className="texto-suave">
-            Compra #{String(subiendoPara.id).padStart(4, '0')}: {subiendoPara.nota || 'falta una parte del pago'}.
-            Paga la diferencia y sube la foto.
-          </p>
-          <SubirComprobante archivo={archivo} onElegir={(f) => { setArchivo(f); setEstadoEnvio({ enviando: false, error: '' }) }} />
-          {estadoEnvio.error && <p className="alerta alerta--error" role="alert">{estadoEnvio.error}</p>}
-          <button type="button" className="boton boton--dorado boton--ancho" onClick={enviarComprobante} disabled={estadoEnvio.enviando}>
-            {estadoEnvio.enviando ? 'Enviando…' : 'Enviar para revisión'}
-          </button>
+        <Modal
+          titulo="Comprobante faltante"
+          ancho="medio"
+          onCerrar={() => { setSubiendoPara(null); setArchivo(null); setEstadoEnvio({ enviando: false, error: '' }) }}
+        >
+          <div className="faltante">
+            <div className="faltante__resumen">
+              <span>Compra #{String(subiendoPara.id).padStart(4, '0')} · te falta pagar</span>
+              <strong>{pesos(subiendoPara.total - subiendoPara.pagado)}</strong>
+            </div>
+            <p className="texto-suave">Paga la diferencia a la misma llave o QR y sube aquí la foto del comprobante.</p>
+            <SubirComprobante archivo={archivo} onElegir={(f) => { setArchivo(f); setEstadoEnvio({ enviando: false, error: '' }) }} />
+            {estadoEnvio.error && <p className="alerta alerta--error" role="alert">{estadoEnvio.error}</p>}
+            <button type="button" className="boton boton--dorado boton--ancho" onClick={enviarComprobante} disabled={estadoEnvio.enviando}>
+              {estadoEnvio.enviando ? 'Enviando…' : 'Enviar para revisión'}
+            </button>
+          </div>
         </Modal>
       )}
     </section>

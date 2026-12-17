@@ -18,6 +18,7 @@ function SubirComprobante({ archivo, onElegir }) {
       <input
         type="file"
         accept="image/jpeg,image/png,image/webp"
+        title={archivo ? 'Cambiar comprobante' : 'Subir comprobante'} // reemplaza el aviso "Ningún archivo seleccionado"
         onChange={(e) => onElegir(e.target.files[0] || null)}
       />
     </label>

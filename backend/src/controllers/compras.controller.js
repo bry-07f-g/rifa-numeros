@@ -216,19 +216,22 @@ async function agregarComprobante(req, res) {
 // Panel de la administradora
 // =====================================================================
 
-// GET /api/compras?estado=en_revision  -> lista y cuántas hay de cada estado
+// GET /api/compras?estado=todas  -> lista y cuántas hay de cada estado
+// "todas" (o sin estado) trae todas las compras.
 async function listar(req, res) {
-  const estado = ESTADOS.includes(req.query.estado) ? req.query.estado : 'en_revision'
+  const estado = ESTADOS.includes(req.query.estado) ? req.query.estado : 'todas'
   // Las pendientes: primero las más viejas (que nadie espere de más).
-  // Las cerradas: primero las más recientes.
+  // Las demás: primero las más recientes.
   const orden = estado === 'en_revision' || estado === 'monto_faltante' ? 'ASC' : 'DESC'
+  const filtro = estado === 'todas' ? '' : 'WHERE c.estado = ?'
   const [filas] = await pool.query(
-    `${SELECT_COMPRA} WHERE c.estado = ? GROUP BY c.id ORDER BY c.creado_en ${orden} LIMIT 300`,
-    [estado],
+    `${SELECT_COMPRA} ${filtro} GROUP BY c.id ORDER BY c.creado_en ${orden} LIMIT 300`,
+    estado === 'todas' ? [] : [estado],
   )
   const [conteo] = await pool.query('SELECT estado, COUNT(*) AS total FROM compras GROUP BY estado')
   const conteos = Object.fromEntries(ESTADOS.map((e) => [e, 0]))
   for (const fila of conteo) conteos[fila.estado] = Number(fila.total)
+  conteos.todas = Object.values(conteos).reduce((a, b) => a + b, 0)
   res.json({ compras: filas.map(compraPublica), conteos })
 }
 

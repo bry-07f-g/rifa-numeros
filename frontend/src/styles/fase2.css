@@ -757,3 +757,77 @@
   background: var(--ocre-fondo);
   color: var(--ocre);
 }
+
+/* =====================================================================
+   Correcciones de diseño (después de probar la Fase 2)
+   Van al final para que reemplacen a las reglas de arriba.
+   ===================================================================== */
+
+/* 1. Barra de compra: tarjeta clara que "flota" sobre la página, con
+   bordes redondeados. Así no se confunde con el footer verde. */
+.barra-compra {
+  bottom: 12px;
+  margin: 20px 0 0;
+  background: var(--blanco);
+  color: var(--texto);
+  border: 1.5px solid var(--dorado);
+  border-radius: var(--radio-grande);
+  padding: 12px 14px;
+  box-shadow: 0 8px 24px rgba(15, 61, 42, 0.18);
+}
+.barra-compra__contenido {
+  max-width: none;
+}
+.barra-compra__texto strong {
+  color: var(--dorado-oscuro);
+}
+.barra-compra__texto small {
+  color: var(--texto-suave);
+}
+
+/* 3. Modal del comprobante faltante: más ancho y con aire entre partes */
+.modal__tarjeta--medio {
+  width: min(540px, 100%);
+  padding: 24px;
+}
+.faltante {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.faltante__resumen {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--terracota-fondo);
+  color: var(--terracota);
+  border-radius: var(--radio);
+  padding: 12px 14px;
+}
+.faltante__resumen strong {
+  font-size: 1.25rem;
+}
+.faltante .alerta {
+  margin: 0;
+}
+.subir {
+  justify-content: center;
+  gap: 6px;
+  min-height: 150px;
+}
+.subir img {
+  max-height: 200px;
+}
+
+/* 5. QR de pago sobre una tarjeta blanca, como un billete */
+.pago__qr .ampliable {
+  width: 200px;
+  background: var(--blanco);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-grande);
+  padding: 10px;
+}
+.pago__qr .ampliable img {
+  border-radius: 6px;
+}
